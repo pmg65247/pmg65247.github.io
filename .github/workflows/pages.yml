@@ -1,0 +1,46 @@
+name: Publish site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Mirror the live board
+        run: |
+          set -euo pipefail
+          LIVE=https://the-year-it-moves-9t002w-preview.freebuff.site
+          mkdir -p site
+          curl -fsSL "$LIVE/" -o site/index.html
+          for p in content/vision.json og-cover.png favicon.svg apple-touch-icon.png robots.txt \
+                   art/travel.webp art/planche.webp art/cello.webp art/tool.webp art/paper.webp art/pharma.webp \
+                   fonts/instrument-serif-latin-400-normal.woff2 fonts/instrument-serif-latin-400-italic.woff2 fonts/space-grotesk-latin-wght-normal.woff2; do
+            mkdir -p "site/$(dirname "$p")"
+            curl -fsSL "$LIVE/$p" -o "site/$p"
+          done
+          for p in $(grep -oE '/assets/[A-Za-z0-9_.-]+' site/index.html | sort -u); do
+            mkdir -p site/assets
+            curl -fsSL "$LIVE$p" -o "site$p"
+          done
+          ls -R site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
