@@ -6,4 +6,4 @@ This repo publishes the built site for Pushpit's 2027 vision board with GitHub P
 - Public preview of the source build: https://the-year-it-moves-9t002w-preview.freebuff.site
 - Private source repo: https://github.com/pmg65247/the-year-it-moves
 
-The `pages.yml` workflow copies the built site from the live preview on each push to `main` and deploys it with GitHub Pages. The mirror holds the six goal art images and the three bundled fonts (Fraunces roman, Fraunces italic, Manrope). Mirror updated 2026-12-28 with the open-source lab tool goal.
+The `pages.yml` workflow copies the built site from the live preview on each push to `main` and deploys it with GitHub Pages. The mirror holds the six goal art images and the three bundled fonts (Fraunces roman, Fraunces italic, Manrope). Mirror updated 2026-12-28 with the Dvorak cello concerto goal.
