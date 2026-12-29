@@ -28,7 +28,7 @@ jobs:
           mkdir -p site
           curl -fsSL "$LIVE/" -o site/index.html
           for p in content/vision.json og-cover.png favicon.svg apple-touch-icon.png robots.txt \
-                   art/travel.webp art/planche.webp art/cello.webp art/tool.webp art/paper.webp art/pharma.webp \
+                   art/travel.webp art/planche.webp art/cello.webp art/tool.webp art/paper.webp art/iter.webp \
                    fonts/fraunces-latin-normal.woff2 fonts/fraunces-latin-italic.woff2 fonts/manrope-latin-normal.woff2; do
             mkdir -p "site/$(dirname "$p")"
             curl -fsSL "$LIVE/$p" -o "site/$p"
